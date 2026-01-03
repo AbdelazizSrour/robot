@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Robot Graduation Project</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        margin: 0;
+        background: radial-gradient(circle at center, #2b0033, #000);
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        display: flex;
+        height: 100vh;
+        padding: 0 8%;
+      }
+
+      .hero-content {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .hero-content h1 {
+        font-size: 56px;
+        margin-bottom: 20px;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+        opacity: 0.85;
+        margin-bottom: 30px;
+        max-width: 420px;
+      }
+
+      .hero-content button {
+        width: fit-content;
+        padding: 14px 32px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff00ff, #ff6a00);
+        color: white;
+        transition: 0.25s;
+      }
+
+      .hero-content button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 0, 255, 0.35);
+      }
+
+      canvas {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      #detailsPanel {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(6px);
+        display: none;
+        z-index: 10;
+      }
+
+      .panel-content {
+        width: 420px;
+        height: 100%;
+        background: #0f0018;
+        padding: 40px;
+        animation: slideIn 0.4s ease;
+        position: relative;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      #closePanel {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 28px;
+        cursor: pointer;
+      }
+
+      #pdfViewer {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        display: none;
+        flex-direction: column;
+        z-index: 20;
+      }
+
+      .pdf-header {
+        height: 50px;
+        background: #0f0018;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        font-size: 16px;
+      }
+
+      .pdf-header span {
+        cursor: pointer;
+      }
+
+      #pdfViewer iframe {
+        flex: 1;
+        width: 100%;
+        border: none;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .hero-content {
+          width: 100%;
+          align-items: center;
+        }
+
+        canvas {
+          position: relative;
+          width: 100%;
+          height: 55vh;
+        }
+      }
+      /* ===== PROJECT BOOK BUTTON ===== */
+#openBook {
+  margin-top: 25px;
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #8a00ff, #ff00ff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+
+  box-shadow: 0 0 0 rgba(255, 0, 255, 0);
+  transition: all 0.3s ease;
+}
+
+#openBook:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(255, 0, 255, 0.45);
+}
+
+#openBook:active {
+  transform: scale(0.98);
+}
+
+    </style>
+  </head>
+
+  <body>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>روبوت ذكى للكشف عن الغازات والحرائق</h1>
+        <p></p>
+        <button id="openDetails">تفاصيل المشروع</button>
+      </div>
+    </section>
+
+    <!-- DETAILS PANEL -->
+    <div id="detailsPanel">
+      <div class="panel-content">
+        <span id="closePanel">×</span>
+
+        <h2>نظرة عامة على مشروع التخرج</h2>
+        <p>
+          مشروع التخرج الخاص بتيم 69 لنظام روبوت ذكى للكشف المبكر عن الغازات
+          والحرائق
+        </p>
+
+        <ul>
+          <li>🤖 روبوت تفاعلى ذكى</li>
+          <li>📡 حساسات غاز وحريق سريعة</li>
+          <li>🧠 تفكير منطقى وسرعة استجابة</li>
+          <li>📘 كتاب كامل لشرح كل ما يخص الروبوت</li>
+        </ul>
+
+        <button id="openBook">عرض كتاب المشروع</button>
+      </div>
+    </div>
+
+    <!-- PDF VIEWER -->
+    <div id="pdfViewer">
+      <div class="pdf-header">
+        <span>📘 كتاب المشروع</span>
+        <span id="closePdf">×</span>
+      </div>
+
+      <iframe
+  src="https://drive.google.com/file/d/1EUYJJ7O_crZScznmeak4BP3LOXJNZkcG/preview"
+  allow="autoplay"
+></iframe>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+
+    <script>
+      const panel = document.getElementById("detailsPanel");
+      const openBtn = document.getElementById("openDetails");
+      const closeBtn = document.getElementById("closePanel");
+
+      const openBook = document.getElementById("openBook");
+      const pdfViewer = document.getElementById("pdfViewer");
+      const closePdf = document.getElementById("closePdf");
+
+      openBtn.onclick = () => {
+        panel.style.display = "block";
+        window.panelOpen = true;
+      };
+
+      closeBtn.onclick = () => {
+        panel.style.display = "none";
+        window.panelOpen = false;
+      };
+
+      openBook.onclick = () => {
+        pdfViewer.style.display = "flex";
+      };
+
+      closePdf.onclick = () => {
+        pdfViewer.style.display = "none";
+      };
+    </script>
+  </body>
+</html>
